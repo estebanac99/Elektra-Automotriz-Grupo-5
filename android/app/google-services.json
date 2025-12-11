@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "1094687999023",
+    "project_id": "elektra-automotriz-proyecto",
+    "storage_bucket": "elektra-automotriz-proyecto.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1094687999023:android:76167d44740cd01b3832da",
+        "android_client_info": {
+          "package_name": "com.mycompany.elektraesteban"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1094687999023-r3qib7iddh9gmb6qgr0ob1t6enheifcn.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mycompany.elektraesteban",
+            "certificate_hash": "9bbb3186b2189ef16d8f272bdab59362c395cbb4"
+          }
+        },
+        {
+          "client_id": "1094687999023-50chgm1mv4ide7p7m3et6qcldhhroa36.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCEUXRFok-xmb2s752LJBivW8xAVF5AL7U"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1094687999023-50chgm1mv4ide7p7m3et6qcldhhroa36.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1094687999023-rjejtbjsm7qags96ttus2fhia42jf0je.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mycompany.elektraesteban"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
