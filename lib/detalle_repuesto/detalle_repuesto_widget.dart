@@ -493,8 +493,14 @@ class _DetalleRepuestoWidgetState extends State<DetalleRepuestoWidget> {
                                         safeSetState(() {});
                                         _model.outSubtotallocal2 =
                                             await actions.newCustomAction(
-                                          FFAppState().precioLocal,
-                                          FFAppState().cantLocal,
+                                          FFAppState().cantLocal >
+                                                  columnPartsRecord.stock
+                                              ? 0.0
+                                              : FFAppState().subTotal,
+                                          FFAppState().cantLocal >
+                                                  columnPartsRecord.stock
+                                              ? 0
+                                              : FFAppState().cantLocal,
                                         );
                                         FFAppState().subTotal =
                                             _model.outSubtotallocal2!;
@@ -611,7 +617,7 @@ class _DetalleRepuestoWidgetState extends State<DetalleRepuestoWidget> {
                                     decimalType: DecimalType.automatic,
                                     currency: '₡',
                                   ),
-                                  '\"0.0\"',
+                                  '0.0',
                                 ),
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
@@ -687,7 +693,7 @@ class _DetalleRepuestoWidgetState extends State<DetalleRepuestoWidget> {
                                         context.pushNamed(
                                             ListaFavoritosWidget.routeName);
                                       },
-                                      text: 'Agregar a Favoritos',
+                                      text: 'Ver Favoritos',
                                       icon: Icon(
                                         Icons.favorite_border,
                                         size: 20.0,
@@ -737,37 +743,19 @@ class _DetalleRepuestoWidgetState extends State<DetalleRepuestoWidget> {
                                   Expanded(
                                     child: FFButtonWidget(
                                       onPressed: () async {
-                                        FFAppState()
-                                            .addToListPedido(PartsStruct(
-                                          nombre: columnPartsRecord.nombre,
-                                          marca: columnPartsRecord.marca,
-                                          modelo: columnPartsRecord.model,
-                                          anio: columnPartsRecord.anio,
-                                          precio: FFAppState().precioLocal,
-                                          idRepuesto: widget.idRepuesto,
-                                          subTotal: FFAppState().subTotal,
-                                          cantTotal: FFAppState().cantLocal,
-                                        ));
-                                        safeSetState(() {});
-                                        if (formatNumber(
-                                                  FFAppState().subTotal,
-                                                  formatType:
-                                                      FormatType.decimal,
-                                                  decimalType:
-                                                      DecimalType.automatic,
-                                                  currency: '₡',
-                                                ) !=
-                                                '\"0.0\"'
-                                            ? true
-                                            : (formatNumber(
-                                                  FFAppState().subTotal,
-                                                  formatType:
-                                                      FormatType.decimal,
-                                                  decimalType:
-                                                      DecimalType.automatic,
-                                                  currency: '₡',
-                                                ) ==
-                                                '\"0.0\"')) {
+                                        if (FFAppState().subTotal > 0.0) {
+                                          FFAppState()
+                                              .addToListPedido(PartsStruct(
+                                            nombre: columnPartsRecord.nombre,
+                                            marca: columnPartsRecord.marca,
+                                            modelo: columnPartsRecord.model,
+                                            anio: columnPartsRecord.anio,
+                                            precio: FFAppState().precioLocal,
+                                            idRepuesto: widget.idRepuesto,
+                                            subTotal: FFAppState().subTotal,
+                                            cantTotal: FFAppState().cantLocal,
+                                          ));
+                                          safeSetState(() {});
                                           ScaffoldMessenger.of(context)
                                               .showSnackBar(
                                             SnackBar(
@@ -786,18 +774,43 @@ class _DetalleRepuestoWidgetState extends State<DetalleRepuestoWidget> {
                                                       .secondary,
                                             ),
                                           );
-
-                                          context.pushNamed(
-                                            CatalogoRepuestosWidget.routeName,
-                                            extra: <String, dynamic>{
-                                              kTransitionInfoKey:
-                                                  TransitionInfo(
-                                                hasTransition: true,
-                                                transitionType:
-                                                    PageTransitionType.fade,
-                                                duration:
-                                                    Duration(milliseconds: 0),
-                                              ),
+                                          await showDialog(
+                                            context: context,
+                                            builder: (alertDialogContext) {
+                                              return AlertDialog(
+                                                title:
+                                                    Text('Repuesto Agregado'),
+                                                content: Text(
+                                                    'Repuesto Agregado al Carrito de Compras'),
+                                                actions: [
+                                                  TextButton(
+                                                    onPressed: () =>
+                                                        Navigator.pop(
+                                                            alertDialogContext),
+                                                    child: Text('Aceptar'),
+                                                  ),
+                                                ],
+                                              );
+                                            },
+                                          );
+                                        } else if (FFAppState().subTotal <=
+                                            0.0) {
+                                          await showDialog(
+                                            context: context,
+                                            builder: (alertDialogContext) {
+                                              return AlertDialog(
+                                                title: Text('Advertencia'),
+                                                content: Text(
+                                                    'No se pueden agregar repuestos con cantidades negativas al carrito'),
+                                                actions: [
+                                                  TextButton(
+                                                    onPressed: () =>
+                                                        Navigator.pop(
+                                                            alertDialogContext),
+                                                    child: Text('Aceptar'),
+                                                  ),
+                                                ],
+                                              );
                                             },
                                           );
                                         } else {
@@ -807,7 +820,7 @@ class _DetalleRepuestoWidgetState extends State<DetalleRepuestoWidget> {
                                               return AlertDialog(
                                                 title: Text('Advertencia'),
                                                 content: Text(
-                                                    'No puedes agregar un repuesto al carrito con cantidades igual a 0.'),
+                                                    'No se pueden agregar repuestos con cantidades igual a 0'),
                                                 actions: [
                                                   TextButton(
                                                     onPressed: () =>

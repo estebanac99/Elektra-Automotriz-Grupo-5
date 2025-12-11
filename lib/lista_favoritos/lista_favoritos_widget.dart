@@ -294,7 +294,7 @@ class _ListaFavoritosWidgetState extends State<ListaFavoritosWidget> {
                                           child: FFButtonWidget(
                                             onPressed: () async {
                                               await launchURL(
-                                                  'https://wa.me/50661449442?text=Hola,%20me%20gustar%C3%ADa%20cotizar%20el%20repuesto%3A${listViewPartsRecord.nombre}marca: ${listViewPartsRecord.marca}modelo: ${listViewPartsRecord.model}año: ${listViewPartsRecord.anio}precio: ${formatNumber(
+                                                  'https://wa.me/50661449442?text=Hola,%20me%20gustar%C3%ADa%20cotizar%20el%20repuesto%3A${listViewPartsRecord.nombre}, marca: ${listViewPartsRecord.marca}, modelo: ${listViewPartsRecord.model}, año: ${listViewPartsRecord.anio}, precio: ${formatNumber(
                                                 listViewPartsRecord.precio,
                                                 formatType: FormatType.decimal,
                                                 decimalType:

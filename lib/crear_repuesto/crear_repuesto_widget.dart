@@ -91,7 +91,7 @@ class _CrearRepuestoWidgetState extends State<CrearRepuestoWidget> {
             ),
             onPressed: () async {
               context.pushNamed(
-                CategoriasWidget.routeName,
+                ListadoRepuestosWidget.routeName,
                 extra: <String, dynamic>{
                   kTransitionInfoKey: TransitionInfo(
                     hasTransition: true,

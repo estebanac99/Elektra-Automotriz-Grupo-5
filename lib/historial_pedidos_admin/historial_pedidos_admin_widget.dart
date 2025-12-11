@@ -385,6 +385,25 @@ class _HistorialPedidosAdminWidgetState
                                                     BorderRadius.circular(8.0),
                                               ),
                                             ),
+                                            Padding(
+                                              padding: EdgeInsetsDirectional
+                                                  .fromSTEB(5.0, 0.0, 0.0, 0.0),
+                                              child: FlutterFlowIconButton(
+                                                borderRadius: 8.0,
+                                                buttonSize: 40.0,
+                                                fillColor: Color(0xFFFF0000),
+                                                icon: Icon(
+                                                  Icons.delete_sharp,
+                                                  color: Colors.white,
+                                                  size: 24.0,
+                                                ),
+                                                onPressed: () async {
+                                                  await columnListPedidosRecord
+                                                      .reference
+                                                      .delete();
+                                                },
+                                              ),
+                                            ),
                                           ],
                                         ),
                                       ].divide(SizedBox(width: 16.0)),

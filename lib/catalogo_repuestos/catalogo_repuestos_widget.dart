@@ -11,7 +11,6 @@ import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'package:text_search/text_search.dart';
 import 'catalogo_repuestos_model.dart';
 export 'catalogo_repuestos_model.dart';
@@ -50,8 +49,6 @@ class _CatalogoRepuestosWidgetState extends State<CatalogoRepuestosWidget> {
 
   @override
   Widget build(BuildContext context) {
-    context.watch<FFAppState>();
-
     return GestureDetector(
       onTap: () {
         FocusScope.of(context).unfocus();
@@ -781,10 +778,6 @@ class _CatalogoRepuestosWidgetState extends State<CatalogoRepuestosWidget> {
                                 .where(
                                   'motor',
                                   isEqualTo: _model.motorValue,
-                                )
-                                .where(
-                                  'categoriaRef',
-                                  isEqualTo: FFAppState().selectCategoryRef,
                                 ),
                           ),
                           builder: (context, snapshot) {

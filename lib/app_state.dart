@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '/backend/backend.dart';
+import '/backend/schema/structs/index.dart';
 
 class FFAppState extends ChangeNotifier {
   static FFAppState _instance = FFAppState._internal();
@@ -96,12 +97,6 @@ class FFAppState extends ChangeNotifier {
   double get subTotal => _subTotal;
   set subTotal(double value) {
     _subTotal = value;
-  }
-
-  DocumentReference? _selectCategoryRef;
-  DocumentReference? get selectCategoryRef => _selectCategoryRef;
-  set selectCategoryRef(DocumentReference? value) {
-    _selectCategoryRef = value;
   }
 
   /// Permite buscar  repuestos en la pagina catalogo de repuestos
